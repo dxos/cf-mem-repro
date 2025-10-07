@@ -1,0 +1,16 @@
+name = "cf-mem-repro"
+main = "build/index.js"
+compatibility_date = "2025-10-07"
+
+migrations = [
+  { tag = "v1", new_classes = ["Chatroom"] }
+]
+
+[build]
+command = "cargo install -q worker-build && worker-build --release"
+
+[durable_objects]
+bindings = [
+  { name = "CHATROOM", class_name = "Chatroom" } # the `class_name` uses the Rust struct identifier name
+]
+
